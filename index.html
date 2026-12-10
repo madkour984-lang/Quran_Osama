@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة نور الهدى المرئية | تلاوات ودروس علمية</title>
+    <!-- خطوط عربية احترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #04110f;
+            --bg-surface: #0a1f1c;
+            --bg-card: #0e2925;
+            --gold: #d4af37;
+            --gold-light: #f3d576;
+            --emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-gold: rgba(212, 175, 55, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            /* نقش هندسي إسلامي خفيف في الخلفية */
+            background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+                              url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* الشريط العلوي */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(4, 17, 15, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .logo-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold), #997a15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-text h1 {
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: var(--gold);
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .nav-search {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .nav-search input {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            padding: 10px 40px 10px 16px;
+            border-radius: 25px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .nav-search input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+        }
+
+        .nav-search svg {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            stroke: var(--gold);
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 30px 5% 60px;
+        }
+
+        /* قسم العرض المميز (Hero Section) */
+        .hero {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(to left, rgba(4, 17, 15, 0.96) 35%, rgba(10, 31, 28, 0.65) 100%);
+            border: 1px solid var(--border-gold);
+            margin-bottom: 45px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            min-height: 360px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content {
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .featured-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            width: fit-content;
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-family: 'Amiri', serif;
+            font-size: 42px;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero-reciter {
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            max-width: 500px;
+        }
+
+        .btn-play-hero {
+            background: linear-gradient(135deg, var(--gold), #b8921e);
+            color: var(--bg-dark);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-play-hero:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .hero-visual {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #020a09;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.75;
+            transition: transform 0.6s ease;
+        }
+
+        .hero:hover .hero-visual img {
+            transform: scale(1.04);
+        }
+
+        .hero-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to left, rgba(4, 17, 15, 0.95) 0%, transparent 45%);
+        }
+
+        /* شريط التصنيفات */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border-gold);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .tab.active, .tab:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            border-color: var(--gold);
+        }
+
+        /* شبكة الفيديوهات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .card-thumb {
+            position: relative;
+            height: 185px;
+            background: linear-gradient(135deg, #06211d, #030d0b);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-thumb img {
+            transform: scale(1.06);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(4, 17, 15, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .card:hover .card-overlay {
+            background: rgba(4, 17, 15, 0.2);
+        }
+
+        .play-ring {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .card:hover .play-ring {
+            transform: scale(1.1);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-cat {
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .card-speaker {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* المشغل السينمائي المنبثق */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 10, 9, 0.94);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .player-container {
+            width: 100%;
+            max-width: 960px;
+            background: var(--bg-surface);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--gold);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .player-header {
+            padding: 16px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .player-info h3 {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        .player-info span {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .close-player {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .close-player:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* نسبة عرض 16:9 احترافية */
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* طبقة إخفاء شعار المصدر في الزاوية */
+        .source-mask {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 55px;
+            height: 55px;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-gold);
+            border-radius: 10px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-family: 'Amiri', serif;
+            font-weight: bold;
+            font-size: 18px;
+            pointer-events: auto;
+        }
+
+        /* تذييل الصفحة ولوحة المشرف الخفية */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border-gold);
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 40px;
+        }
+
+        .admin-trigger {
+            color: rgba(148, 163, 184, 0.35);
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .admin-panel {
+            display: none;
+            max-width: 700px;
+            margin: 20px auto 0;
+            background: var(--bg-card);
+            border: 1px dashed var(--gold);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: right;
+        }
+
+        .admin-panel h4 { color: var(--gold); margin-bottom: 12px; }
+        .admin-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-admin {
+            background: var(--bg-surface);
+            color: #fff;
+            border: 1px solid var(--gold);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .btn-admin:hover { background: var(--gold); color: var(--bg-dark); font-weight: bold; }
+
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-visual { height: 220px; order: -1; }
+            .hero-visual::after { background: linear-gradient(to top, rgba(4, 17, 15, 0.98) 0%, transparent 60%); }
+            .hero-content { padding: 25px; }
+            .hero-title { font-size: 30px; }
+            nav { flex-direction: column; align-items: stretch; }
+            .nav-search { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <nav>
+        <div class="logo-area" onclick="toggleAdmin()" title="منصة نور الهدى المرئية">
+            <div class="logo-emblem">ن</div>
+            <div class="logo-text">
+                <h1>منصة نور الهدى</h1>
+                <span>المكتبة المرئية للتلاوات والدروس</span>
+            </div>
+        </div>
+        <div class="nav-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="ابحث باسم السورة، الدرس، أو الشيخ..." oninput="renderGrid()">
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- قسم الصدارة السينمائي (Hero) -->
+        <section class="hero" id="heroSection">
+            <div class="hero-content">
+                <div class="featured-tag">✨ تلاوة مختارة</div>
+                <h2 class="hero-title" id="heroTitle">سورة ص</h2>
+                <div class="hero-reciter" id="heroSpeaker">القارئ: الدكتور أسامة نبيل</div>
+                <p class="hero-desc">تلاوة خاشعة ومرتلة بجودة عالية من آيات الذكر الحكيم، متاحة للمشاهدة المباشرة والاستماع عبر المنصة.</p>
+                <button class="btn-play-hero" id="heroPlayBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    مشاهدة التلاوة الآن
+                </button>
+            </div>
+            <div class="hero-visual">
+                <img id="heroImg" src="https://drive.google.com/thumbnail?id=1esaOYpCVKUxSvhoXylknwGyFPAdtuju7&sz=w1000" alt="صورة التلاوة" onerror="this.src='https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1000&q=80'">
+            </div>
+        </section>
+
+        <!-- شريط التصنيفات -->
+        <div class="section-header">
+            <h3 class="section-title">المكتبة المرئية</h3>
+            <div class="tabs" id="categoryTabs"></div>
+        </div>
+
+        <!-- شبكة الفيديوهات -->
+        <div class="grid" id="videoGrid"></div>
+    </div>
+
+    <!-- المشغل السينمائي -->
+    <div class="modal" id="playerModal" onclick="closeModal(event)">
+        <div class="player-container">
+            <div class="player-header">
+                <div class="player-info">
+                    <h3 id="modalTitle">عنوان الفيديو</h3>
+                    <span id="modalSpeaker">اسم الشيخ</span>
+                </div>
+                <button class="close-player" onclick="closeModal(event, true)">✕</button>
+            </div>
+            <div class="video-wrapper">
+                <!-- قناع إخفاء زر الخروج إلى المصدر -->
+                <div class="source-mask" title="منصة نور الهدى">ن</div>
+                <iframe id="videoFrame" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- التذييل ولوحة الإدارة السرية -->
+    <footer>
+        <p>جميع الحقوق محفوظة © منصة نور الهدى المرئية</p>
+        <span class="admin-trigger" onclick="toggleAdmin()">إدارة المحتوى</span>
+
+        <div class="admin-panel" id="adminPanel">
+            <h4>لوحة المشرف (لإضافة فيديوهات وتصدير الموقع لـ GitHub)</h4>
+            <div class="admin-btns">
+                <button class="btn-admin" onclick="addNewVideo()">+ إضافة فيديو جديد</button>
+                <button class="btn-admin" onclick="exportFinalHTML()">📥 تحميل ملف index.html النهائي لـ GitHub</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // قائمة الفيديوهات (مبدئياً تحتوي على تلاوة سورة ص فقط)
+        let videos = [
+            {
+                id: 1,
+                title: "سورة ص",
+                speaker: "الدكتور أسامة نبيل",
+                category: "تلاوات قرآنية",
+                driveId: "1esaOYpCVKUxSvhoXylknwGyFPAdtuju7",
+                featured: true
+            }
+        ];
+
+        let activeCategory = "الكل";
+
+        function init() {
+            setupHero();
+            renderTabs();
+            renderGrid();
+        }
+
+        function setupHero() {
+            const featured = videos.find(v => v.featured) || videos[0];
+            if (!featured) return;
+            document.getElementById('heroTitle').innerText = featured.title;
+            document.getElementById('heroSpeaker').innerText = "القارئ / الشيخ: " + featured.speaker;
+            document.getElementById('heroImg').src = `https://drive.google.com/thumbnail?id=${featured.driveId}&sz=w1000`;
+            document.getElementById('heroPlayBtn').onclick = () => openVideo(featured.id);
+        }
+
+        function renderTabs() {
+            const categories = ["الكل", ...new Set(videos.map(v => v.category))];
+            const tabsEl = document.getElementById('categoryTabs');
+            tabsEl.innerHTML = categories.map(cat => `
+                <button class="tab ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>
+            `).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderTabs();
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('videoGrid');
+
+            const filtered = videos.filter(v => {
+                const matchCat = activeCategory === "الكل" || v.category === activeCategory;
+                const matchQuery = v.title.toLowerCase().includes(query) || v.speaker.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            grid.innerHTML = filtered.map(v => `
+                <div class="card" onclick="openVideo(${v.id})">
+                    <div class="card-thumb">
+                        <img src="https://drive.google.com/thumbnail?id=${v.driveId}&sz=w600" alt="${v.title}" onerror="this.src='https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=600&q=80'">
+                        <div class="card-overlay">
+                            <div class="play-ring">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="#04110f"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <div class="card-cat">${v.category}</div>
+                            <h4 class="card-title">${v.title}</h4>
+                        </div>
+                        <div class="card-speaker">🎙️ ${v.speaker}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openVideo(id) {
+            const video = videos.find(v => v.id === id);
+            if (!video) return;
+            document.getElementById('modalTitle').innerText = video.title;
+            document.getElementById('modalSpeaker').innerText = video.speaker;
+            document.getElementById('videoFrame').src = `https://drive.google.com/file/d/${video.driveId}/preview`;
+            document.getElementById('playerModal').style.display = 'flex';
+        }
+
+        function closeModal(e, force) {
+            if (force || e.target.id === 'playerModal') {
+                document.getElementById('playerModal').style.display = 'none';
+                document.getElementById('videoFrame').src = '';
+            }
+        }
+
+        // وظائف لوحة المشرف السرية
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function addNewVideo() {
+            const link = prompt("الصق رابط الفيديو:");
+            if (!link) return;
+            const match = link.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (!match) return alert("الرابط غير صحيح!");
+
+            const title = prompt("عنوان التلاوة أو الدرس:") || "تلاوة جديدة";
+            const speaker = prompt("اسم الشيخ / القارئ:") || "غير محدد";
+            const category = prompt("التصنيف (مثال: تلاوات قرآنية، دروس ومحاضرات):") || "تلاوات قرآنية";
+
+            videos.push({
+                id: Date.now(),
+                title,
+                speaker,
+                category,
+                driveId: match[1],
+                featured: false
+            });
+            init();
+        }
+
+        function exportFinalHTML() {
+            document.getElementById('adminPanel').style.display = 'none';
+            let code = document.documentElement.outerHTML;
+            code = code.replace(/let videos = \[[\s\S]*?\];/, `let videos = ${JSON.stringify(videos, null, 4)};`);
+            const blob = new Blob(["<!DOCTYPE html>\n" + code], { type: "text/html;charset=utf-8" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "index.html";
+            a.click();
+        }
+
+        init();
+    </script>
+</body>
+</html>
